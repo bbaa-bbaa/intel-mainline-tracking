@@ -1901,7 +1901,16 @@ int intel_display_power_map_init(struct i915_power_domains *power_domains)
 						     power.domains);
 #ifdef I915
 	struct drm_i915_private *i915 = to_i915(display->drm);
+
+	/*
+	 * VFs have no display HW access (see intel_display_device_info_runtime_init()),
+	 * but GT still tracks power domains (e.g. POWER_DOMAIN_GT_IRQ on GT unpark),
+	 * so keep an always-on well set covering all domains instead of none.
+	 */
+	if (IS_SRIOV_VF(i915))
+		return set_power_wells(power_domains, i9xx_power_wells);
 #endif
+
 	/*
 	 * The enabling order will be from lower to higher indexed wells,
 	 * the disabling order is reversed.
@@ -1910,11 +1919,6 @@ int intel_display_power_map_init(struct i915_power_domains *power_domains)
 		power_domains->power_well_count = 0;
 		return 0;
 	}
-
-#ifdef I915
-	if (IS_SRIOV_VF(i915))
-		return set_power_wells(power_domains, i9xx_power_wells);
-#endif
 
 	if (DISPLAY_VER(display) >= 35)
 		return set_power_wells(power_domains, xe3plpd_power_wells);

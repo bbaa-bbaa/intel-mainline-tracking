@@ -2515,13 +2515,13 @@ void intel_display_power_runtime_suspend(struct intel_display *display)
 
 void intel_display_power_runtime_resume(struct intel_display *display)
 {
-	struct i915_power_domains *power_domains = &display->power.domains;
 #ifdef I915
 	struct drm_i915_private *i915 = to_i915(display->drm);
 
 	if (IS_SRIOV_VF(i915))
 		return;
 #endif
+	struct i915_power_domains *power_domains = &display->power.domains;
 
 	if (DISPLAY_VER(display) >= 11) {
 		bxt_disable_dc9(display);
