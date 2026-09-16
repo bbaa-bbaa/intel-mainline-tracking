@@ -31,6 +31,7 @@ struct xe_modparam xe_modparam = {
 	.wedged_mode =		XE_DEFAULT_WEDGED_MODE,
 	.num_pf_work =		XE_DEFAULT_NUM_PF_WORK,
 	.svm_notifier_size =	XE_DEFAULT_SVM_NOTIFIER_SIZE,
+	.xelp_enable_ccs = false,
 	/* the rest are 0 by default */
 };
 
@@ -84,6 +85,9 @@ MODULE_PARM_DESC(wedged_mode,
 
 module_param_named(num_pf_work, xe_modparam.num_pf_work, uint, 0600);
 MODULE_PARM_DESC(num_pf_work, "Number of page fault work threads, default=2, min=1, max=8");
+
+module_param_named_unsafe(xelp_enable_ccs, xe_modparam.xelp_enable_ccs, bool, 0400);
+MODULE_PARM_DESC(xelp_enable_ccs, "Enable experimental CCS on Xe_LP platforms (default: false)");
 
 static int xe_check_nomodeset(void)
 {
