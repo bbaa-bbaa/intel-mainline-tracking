@@ -25,7 +25,7 @@ struct xe_modparam {
 	unsigned int wedged_mode;
 	unsigned int num_pf_work;
 	u32 svm_notifier_size;
-	bool xelp_enable_ccs;
+	int xelp_enable_ccs;
 };
 
 extern struct xe_modparam xe_modparam;
